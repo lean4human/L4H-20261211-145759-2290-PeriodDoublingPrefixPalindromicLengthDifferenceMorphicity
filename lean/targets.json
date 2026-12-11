@@ -24,6 +24,30 @@
           "value": "肯定答案将给出倍周期词整个差分序列的有限替换描述。否定答案将排除这类描述。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero factors cover the empty prefix, so its palindromic length is zero. The signed first difference is one. A stationary seed cannot satisfy the requirement of coverage at every index.",
+        "correspondence": {
+          "conclusion": "The target asserts the affirmative possibility by asking for one finite morphism and one coding supplying the specified output at each position.",
+          "correspondence": "Placing the seed at the start of its image makes iteration a prefix chain. Requiring an actual coded entry at each position is equivalent to infinite growth and agreement with the coded limit. Standard coding normalization for morphic words gives the same class as the paper’s arbitrary output morphism.",
+          "definitions": "Printed pages one through three and page twelve fix the prefix minimum, the forward integer difference, the output alphabet, morphisms and codings, and the period-doubling substitution.",
+          "hypotheses": "The input is the fixed period-doubling word, all output positions are natural numbers, and the chosen morphism is prolongable along its chosen seed with unbounded iterate lengths.",
+          "reviewer": "site-review-eXwoIrDPfBtFurk8T99fSjhi0oFR6Uq8UtukWAbXAcY",
+          "scope": "The sentence after Conjecture Seventeen concerns general morphicity. The adjacent conjecture concerns binary nonautomaticity and nonregularity, whose proof is recorded on its own problem.",
+          "source_statement": "The authors’ sentence after Conjecture Seventeen on printed page thirteen proposes that the period-doubling prefix palindromic length difference can be morphic, based on a finite factor-complexity observation."
+        },
+        "dependencies": "The material used for the statement is the source’s definitions and difference bound, the standard coding characterization of morphic words, and the prefix preservation of morphism iteration. The Lean target imports Mathlib.",
+        "domains": "Natural numbers index prefixes, iteration counts and output positions. The two input letters are represented by Booleans, the representation alphabet is finite, and the output is one of three signed integers.",
+        "evidence": {
+          "audit_sha256": "83ee778046b3c5dc444c33c6d7209c0ddf7d8d9fea8e81b6d1f3adb86780becc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6ff05e97bd01fc505c5287f055cb6609d2fbf150c4bcfef77171267aee05c9a"
+        },
+        "nonvacuity": "Singleton blocks make each prefix factorization set nonempty. The existence of a seed excludes the empty alphabet, and optional list lookup forces actual output at every position.",
+        "preparer": "site-publication-7b5753f80d2e036cd229d1978c4e54bc2e031e79",
+        "reviewer": "site-review-eXwoIrDPfBtFurk8T99fSjhi0oFR6Uq8UtukWAbXAcY",
+        "source_sha256": "ad927b6cb3c11bede7b8328b94a5e5b5d81fd6dbdb86268981a506a768c54dec",
+        "target_digest": "c607477a0c0be2b7e1749645b519540317377c38d30052da9fd9fa735f1ffe42"
+      },
       "source": {
         "authors": [
           "Anna E. Frid",
@@ -36,7 +60,7 @@
         "revision": "7b5753f80d2e036cd229d1978c4e54bc2e031e79",
         "sha256": "ad927b6cb3c11bede7b8328b94a5e5b5d81fd6dbdb86268981a506a768c54dec"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c607477a0c0be2b7e1749645b519540317377c38d30052da9fd9fa735f1ffe42"
     }
   }

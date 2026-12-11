@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $u$ be the period-doubling word, the infinite fixed point beginning with $a$ of the substitution $a\\mapsto ab$, $b\\mapsto aa$.",
+      "id": "period-doubling-word",
+      "lean_fragment": "  let periodDoublingLetter : ℕ → Bool := fun n =>\n    (iterateLetterImages (fun b : Bool => [false, !b]) false (n + 1))[n]?.getD false",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 0$, let $P(n)$ be the minimum number of nonempty palindromes whose concatenation is the length-$n$ prefix of $u$, with $P(0)=0$.",
+      "id": "least-palindromic-factor-count",
+      "lean_fragment": "  ∃ palindromicLength : ℕ → ℕ,\n    (∀ n : ℕ,\n      let prefixWord := List.ofFn (fun i : Fin n => periodDoublingLetter i.val)\n      let admitsFactorization : ℕ → Prop := fun count =>\n        ∃ factors : List (List Bool),\n          factors.flatten = prefixWord ∧ factors.length = count ∧\n          ∀ factor ∈ factors, factor ≠ [] ∧ List.Palindrome factor\n      admitsFactorization (palindromicLength n) ∧\n        ∀ count : ℕ, admitsFactorization count → palindromicLength n ≤ count)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the integer difference $d(n)=P(n+1)-P(n)$, which takes values in $\\{-1,0,1\\}$.",
+      "id": "signed-difference",
+      "lean_fragment": "        (∀ letter : Fin alphabetSize, coding letter = -1 ∨ coding letter = 0 ∨ coding letter = 1) ∧\n        ∀ n : ℕ, ∃ steps : ℕ,\n          ((iterateLetterImages letterImages seed steps).map coding)[n]? =\n            some ((palindromicLength (n + 1) : ℤ) - (palindromicLength n : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $d$ morphic? In coding form, do there exist a finite alphabet $A$, a seed letter $s\\in A$, a morphism $\\sigma\\colon A^*\\to A^*$, and a letter-to-letter coding $c\\colon A\\to\\{-1,0,1\\}$ such that $\\sigma(s)$ begins with $s$",
+      "id": "finite-morphism-and-seed",
+      "lean_fragment": "    ∃ alphabetSize : ℕ, ∃ seed : Fin alphabetSize,\n      ∃ letterImages : Fin alphabetSize → List (Fin alphabetSize),\n      ∃ coding : Fin alphabetSize → ℤ,\n        (∃ tail : List (Fin alphabetSize), letterImages seed = seed :: tail)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the lengths $|\\sigma^j(s)|$ tend to infinity as $j\\to\\infty$, and\n$$\nc\\bigl((\\sigma^\\omega(s))[n]\\bigr)=d(n)\\qquad\\text{for every }n\\ge 0?\n$$\nHere $\\sigma^\\omega(s)$ is the limit of the nested iterates of $s$.",
+      "id": "unbounded-limit-and-all-indices",
+      "lean_fragment": "        ∀ n : ℕ, ∃ steps : ℕ,\n          ((iterateLetterImages letterImages seed steps).map coding)[n]? =\n            some ((palindromicLength (n + 1) : ℤ) - (palindromicLength n : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Word positions are indexed from zero. The morphism respects concatenation. Its letter images may have unequal lengths, and erasing images are allowed provided the iterates of the seed grow without bound.",
+      "id": "indexing-and-allowed-images",
+      "lean_fragment": "  let iterateLetterImages := fun {A : Type} (letterImages : A → List A)\n      (seed : A) (steps : ℕ) =>\n    Nat.rec (motive := fun _ => List A)\n      [seed] (fun _ word => word.flatMap letterImages) steps",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b5753f80d2e036cd229d1978c4e54bc2e031e79",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target gives the affirmative proposition by defining prefix palindromic length through an attained minimum and asking for a finite morphic representation whose coding agrees at every position.",
+      "credit": "Anna E. Frid, Enzo Laborde, and Jarkko Peltomäki proposed the morphicity possibility after Conjecture Seventeen. The recorded infinite binary kernel theorem answers that neighboring conjecture. The cited finite experiments motivate the morphicity question.",
+      "motivation": "The authors observed nearly linear factor complexity for the period-doubling difference word over a finite range. They asked whether the entire word admits a morphic description even in the presence of binary nonautomaticity.",
+      "statement": "Let $u$ be the period-doubling word, the infinite fixed point beginning with $a$ of the substitution $a\\mapsto ab$, $b\\mapsto aa$. For $n\\ge 0$, let $P(n)$ be the minimum number of nonempty palindromes whose concatenation is the length-$n$ prefix of $u$, with $P(0)=0$. Define the integer difference $d(n)=P(n+1)-P(n)$, which takes values in $\\{-1,0,1\\}$.\n\nIs $d$ morphic? In coding form, do there exist a finite alphabet $A$, a seed letter $s\\in A$, a morphism $\\sigma\\colon A^*\\to A^*$, and a letter-to-letter coding $c\\colon A\\to\\{-1,0,1\\}$ such that $\\sigma(s)$ begins with $s$, the lengths $|\\sigma^j(s)|$ tend to infinity as $j\\to\\infty$, and\n$$\nc\\bigl((\\sigma^\\omega(s))[n]\\bigr)=d(n)\\qquad\\text{for every }n\\ge 0?\n$$\nHere $\\sigma^\\omega(s)$ is the limit of the nested iterates of $s$.",
+      "title": "Is the period-doubling prefix palindromic length difference morphic?"
+    },
+    "zh": {
+      "contribution": "冻结命题以能够达到的最小回文块数定义每个前缀的回文长度，再把肯定方向写成存在一组有限态射数据，使编码在每个位置等于该处的整数差分。",
+      "credit": "安娜·弗里德、恩佐·拉博尔德和亚尔科·佩尔托迈基在猜想十七之后提出一般态射性的可能性。已有二进制核无限性定理回答相邻猜想。一般态射性的提问和有限计算归功于论文三位作者。",
+      "motivation": "原作者在有限范围内观测到倍周期词的前缀回文长度差分的因子复杂度近似线性，由此提出在二自动性失效的情况下，整个差分词仍具有态射表示的可能性。",
+      "statement": "设 $u$ 为倍周期词，即替换 $a\\mapsto ab$、$b\\mapsto aa$ 从 $a$ 开始生成的无限不动点。对每个 $n\\ge 0$，令 $P(n)$ 为将 $u$ 的长度为 $n$ 的前缀分解成非空回文块所需的最少块数，规定 $P(0)=0$。定义整数差分 $d(n)=P(n+1)-P(n)$，其取值属于 $\\{-1,0,1\\}$。\n\n$d$ 是态射词吗？用逐字母编码表述，问是否存在有限字母表 $A$、起始字母 $s\\in A$、态射 $\\sigma\\colon A^*\\to A^*$ 和逐字母编码 $c\\colon A\\to\\{-1,0,1\\}$，使得 $\\sigma(s)$ 以 $s$ 开头，当 $j\\to\\infty$ 时迭代词的长度 $|\\sigma^j(s)|$ 趋于无穷，且\n$$\nc\\bigl((\\sigma^\\omega(s))[n]\\bigr)=d(n)\\qquad\\text{对所有 }n\\ge 0\\text{ 成立}\n$$\n这里 $\\sigma^\\omega(s)$ 是从 $s$ 得到的嵌套迭代词的极限。",
+      "title": "倍周期词的前缀回文长度差分是态射词吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-145759-2290-PeriodDoublingPrefixPalindromicLengthDifferenceMorphicity",
+  "review_scope": {
+    "boundary_cases": "Zero factors cover the empty prefix, so its palindromic length is zero. The signed first difference is one. A stationary seed cannot satisfy the requirement of coverage at every index.",
+    "correspondence": {
+      "conclusion": "The target asserts the affirmative possibility by asking for one finite morphism and one coding supplying the specified output at each position.",
+      "correspondence": "Placing the seed at the start of its image makes iteration a prefix chain. Requiring an actual coded entry at each position is equivalent to infinite growth and agreement with the coded limit. Standard coding normalization for morphic words gives the same class as the paper’s arbitrary output morphism.",
+      "definitions": "Printed pages one through three and page twelve fix the prefix minimum, the forward integer difference, the output alphabet, morphisms and codings, and the period-doubling substitution.",
+      "hypotheses": "The input is the fixed period-doubling word, all output positions are natural numbers, and the chosen morphism is prolongable along its chosen seed with unbounded iterate lengths.",
+      "reviewer": "site-review-eXwoIrDPfBtFurk8T99fSjhi0oFR6Uq8UtukWAbXAcY",
+      "scope": "The sentence after Conjecture Seventeen concerns general morphicity. The adjacent conjecture concerns binary nonautomaticity and nonregularity, whose proof is recorded on its own problem.",
+      "source_statement": "The authors’ sentence after Conjecture Seventeen on printed page thirteen proposes that the period-doubling prefix palindromic length difference can be morphic, based on a finite factor-complexity observation."
+    },
+    "dependencies": "The material used for the statement is the source’s definitions and difference bound, the standard coding characterization of morphic words, and the prefix preservation of morphism iteration. The Lean target imports Mathlib.",
+    "domains": "Natural numbers index prefixes, iteration counts and output positions. The two input letters are represented by Booleans, the representation alphabet is finite, and the output is one of three signed integers.",
+    "nonvacuity": "Singleton blocks make each prefix factorization set nonempty. The existence of a seed excludes the empty alphabet, and optional list lookup forces actual output at every position.",
+    "preparer": "site-publication-7b5753f80d2e036cd229d1978c4e54bc2e031e79",
+    "reviewer": "site-review-eXwoIrDPfBtFurk8T99fSjhi0oFR6Uq8UtukWAbXAcY",
+    "source_sha256": "ad927b6cb3c11bede7b8328b94a5e5b5d81fd6dbdb86268981a506a768c54dec",
+    "target_digest": "c607477a0c0be2b7e1749645b519540317377c38d30052da9fd9fa735f1ffe42"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anna E. Frid",
+      "Enzo Laborde",
+      "Jarkko Peltomäki"
+    ],
+    "locator": "Printed page thirteen of the second arXiv version, section five, subsection one, the paragraph immediately after Conjecture Seventeen.",
+    "path": "README.md",
+    "prior_credit": "Frid, Laborde, and Peltomäki suggested morphicity after computing the factor complexity of the difference sequence on a finite range.",
+    "revision": "7b5753f80d2e036cd229d1978c4e54bc2e031e79",
+    "sha256": "ad927b6cb3c11bede7b8328b94a5e5b5d81fd6dbdb86268981a506a768c54dec"
+  },
+  "source_digest": "ad927b6cb3c11bede7b8328b94a5e5b5d81fd6dbdb86268981a506a768c54dec",
+  "sources": {
+    "README.md": {
+      "sha256": "ad927b6cb3c11bede7b8328b94a5e5b5d81fd6dbdb86268981a506a768c54dec"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let iterateLetterImages := fun {A : Type} (letterImages : A → List A)\n      (seed : A) (steps : ℕ) =>\n    Nat.rec (motive := fun _ => List A)\n      [seed] (fun _ word => word.flatMap letterImages) steps\n  let periodDoublingLetter : ℕ → Bool := fun n =>\n    (iterateLetterImages (fun b : Bool => [false, !b]) false (n + 1))[n]?.getD false\n  ∃ palindromicLength : ℕ → ℕ,\n    (∀ n : ℕ,\n      let prefixWord := List.ofFn (fun i : Fin n => periodDoublingLetter i.val)\n      let admitsFactorization : ℕ → Prop := fun count =>\n        ∃ factors : List (List Bool),\n          factors.flatten = prefixWord ∧ factors.length = count ∧\n          ∀ factor ∈ factors, factor ≠ [] ∧ List.Palindrome factor\n      admitsFactorization (palindromicLength n) ∧\n        ∀ count : ℕ, admitsFactorization count → palindromicLength n ≤ count) ∧\n    ∃ alphabetSize : ℕ, ∃ seed : Fin alphabetSize,\n      ∃ letterImages : Fin alphabetSize → List (Fin alphabetSize),\n      ∃ coding : Fin alphabetSize → ℤ,\n        (∃ tail : List (Fin alphabetSize), letterImages seed = seed :: tail) ∧\n        (∀ letter : Fin alphabetSize, coding letter = -1 ∨ coding letter = 0 ∨ coding letter = 1) ∧\n        ∀ n : ℕ, ∃ steps : ℕ,\n          ((iterateLetterImages letterImages seed steps).map coding)[n]? =\n            some ((palindromicLength (n + 1) : ℤ) - (palindromicLength n : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "c607477a0c0be2b7e1749645b519540317377c38d30052da9fd9fa735f1ffe42"
+  },
+  "target_id": "proposition"
+}
