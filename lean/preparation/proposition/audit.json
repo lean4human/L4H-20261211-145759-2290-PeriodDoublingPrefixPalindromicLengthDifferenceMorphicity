@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first letter is false. At position n the selected iterate has length two to the power n plus one in the exponent, which exceeds n.",
+      "clause": "period-doubling-word",
+      "conclusion": "The resulting letters specify the entire infinite word used in the subsequent prefix calculation.",
+      "definitions": "Encoding the first letter of the alphabet by false and the second by true gives exactly the two images on printed page twelve.",
+      "dependencies": "The iterator starts with a singleton and extends the images to words by concatenation. The default branch of lookup is unreachable for this input.",
+      "hypotheses": "The period-doubling input is fixed by the paper, and the seed and substitution here impose that exact input.",
+      "nonvacuity": "The substitution doubles length and its seed image starts with the seed. Thus each queried position is present and stable in later iterates.",
+      "quantifiers": "For each natural position the target reads that position in the indicated iterate from the same seed.",
+      "scope_and_credit": "Frid, Laborde, and Peltomäki specify this substitution in section five, subsection one, on printed page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty list of factors gives zero blocks for the empty prefix. At length one the single letter is a palindrome and zero blocks cannot cover it.",
+      "clause": "least-palindromic-factor-count",
+      "conclusion": "The existence and minimality conditions determine the usual prefix palindromic length uniquely at each natural length.",
+      "definitions": "The factors must concatenate to the exact prefix, and each is a nonempty palindrome. The returned count is attained and is at most each admissible count.",
+      "dependencies": "Prefix letters come from the fixed substitution. The finite prefix uses the natural order of the finite index type and palindrome is the list reversal property.",
+      "hypotheses": "Every length is included. The factorization test imposes only exact concatenation, the prescribed number of blocks, and nonempty palindromic blocks.",
+      "nonvacuity": "The decomposition into singleton letters is admissible for any nonempty prefix, so each minimization is over a nonempty set of counts.",
+      "quantifiers": "One function from natural numbers to natural numbers is chosen. For every prefix length its value is compared with every admissible count.",
+      "scope_and_credit": "The minimum is the definition on printed page one, and the zero convention is part of Definition Three on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length of the single-letter prefix is one and the empty prefix has length zero, so the first difference is one.",
+      "clause": "signed-difference",
+      "conclusion": "The value matched by the output at an index is the length of the next prefix minus the length of the present prefix.",
+      "definitions": "Casting both natural prefix lengths into the integers before subtraction encodes the signed forward difference and preserves the value negative one.",
+      "dependencies": "This clause uses the prefix minimum, Definition Three, and Lemma Four. The symbols minus, zero, and plus in the paper correspond to their signed integer values.",
+      "hypotheses": "The three output values follow from Lemma Four for the difference. They restrict the coding on the whole alphabet without imposing any extra hypothesis on the input word.",
+      "nonvacuity": "A coded entry must be present and take the actual integer value. A missing entry or a default value cannot fulfill this equality.",
+      "quantifiers": "The difference is taken at each natural index, and every letter in the chosen finite alphabet has a value in the three-element output alphabet.",
+      "scope_and_credit": "Printed pages two and three give the difference direction and value set. The positive morphicity question uses this entire difference word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty alphabet admits no seed. A seed image equal to the seed itself meets the prefix condition but is excluded by coverage of all positions.",
+      "clause": "finite-morphism-and-seed",
+      "conclusion": "The chosen data specify the candidate for the affirmative assertion of morphicity, with the subsequent condition requiring agreement everywhere.",
+      "definitions": "The finite type represents an arbitrary finite alphabet. Lists give the images of individual letters and the coding maps one letter to one integer.",
+      "dependencies": "Iteration extends the letter images by flat mapping. The standard coding form of a morphic word is equivalent to the general output morphism form on printed page three.",
+      "hypotheses": "The seed belongs to the chosen alphabet, and its image begins with that same letter. The target permits arbitrary list lengths for the images.",
+      "nonvacuity": "The seed and the image lists belong to the same fixed finite alphabet, and the output will use a single coding throughout all iterations.",
+      "quantifiers": "A single finite alphabet, seed, morphism and coding are existentially chosen together for all output indices.",
+      "scope_and_credit": "The paragraph after Conjecture Seventeen in section five, subsection one, is the authors’ separate suggestion of general morphicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Position zero already belongs to the starting singleton. Every later query requires a word long enough to contain that position.",
+      "clause": "unbounded-limit-and-all-indices",
+      "conclusion": "Unbounded coverage is equivalent to lengths tending to infinity for nested iterates, with the code at every position of the limit equal to the prescribed difference.",
+      "definitions": "The displayed limit is the union of the nested iterates. The list lookup forces an actual letter at the relevant position and matches its code.",
+      "dependencies": "Prefix preservation follows from extension by concatenation. A coding is applied letter by letter and thus preserves both positions and prefix consistency.",
+      "hypotheses": "The seed image starts with the seed, so concatenation preserves the iterates’ prefix order even when some letters are erased.",
+      "nonvacuity": "Agreement on only a finite prefix cannot witness the universal quantifier. A successful lookup at every index forces genuinely infinite output.",
+      "quantifiers": "After the representation is fixed, every natural output position must have an iterate covering it. The iteration count may vary with the position.",
+      "scope_and_credit": "This is the full infinite-word assertion of the paragraph on printed page thirteen, expressed using the coding form of the definition on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-based indexing applies to the infinite word and to the equivalent list representation of finite prefixes. The source numbers finite words from one as a presentation convention.",
+      "clause": "indexing-and-allowed-images",
+      "conclusion": "The same iterate construction realizes the free-monoid morphism and the nested sequence of finite words used to specify the infinite limit.",
+      "definitions": "At step zero the word contains just the seed. Each step replaces every letter by its list image and concatenates those lists in order.",
+      "dependencies": "This clause corresponds to the concatenation identity in Definition Five. The remaining target clauses provide the special seed and unbounded coverage.",
+      "hypotheses": "Letter images have arbitrary finite lengths and may be empty. The seed-prefix and coverage requirements ensure that the total iteration still grows without bound.",
+      "nonvacuity": "Empty images do not impose a length lower bound on each letter. The universal positional condition separately enforces infinite growth from the seed.",
+      "quantifiers": "The iterator is defined on every natural iteration count, and the later clause tests all zero-based natural positions in its words.",
+      "scope_and_credit": "The paper gives the word indexing convention on page two and defines morphisms and codings on page three. The question allows general morphisms.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6ff05e97bd01fc505c5287f055cb6609d2fbf150c4bcfef77171267aee05c9a",
+  "repository": "lean4human/L4H-20261211-145759-2290-PeriodDoublingPrefixPalindromicLengthDifferenceMorphicity",
+  "reviewer_operation": "site-review-eXwoIrDPfBtFurk8T99fSjhi0oFR6Uq8UtukWAbXAcY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed arXiv second version states the period-doubling morphicity possibility in section five, subsection one, on printed page thirteen. The clauses cover the exact input substitution, attained minimum, signed forward difference and output alphabet, finite prolongable morphism and coding, and equality at every zero-based index of an infinite limit. The source definition allows an arbitrary output morphism and standard morphic-word normalization replaces it with a coding. The equivalent Lean formulation uses nested finite iterates and actual lookup at every natural index. The finite factor-complexity observations motivate the question. The fixed proof of binary nonautomaticity belongs to Conjecture Seventeen.",
+  "source_digest": "ad927b6cb3c11bede7b8328b94a5e5b5d81fd6dbdb86268981a506a768c54dec",
+  "target_id": "proposition"
+}
